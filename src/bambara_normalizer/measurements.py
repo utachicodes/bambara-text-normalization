@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import re
+from typing import Callable, cast
 
 from .numbers import (
     GROUP_SEPARATOR_PATTERN,
@@ -201,7 +202,7 @@ def bambara_to_measurement(phrase: str) -> tuple[float | int, str]:
                     found_bambara = bambara_unit
                     found_unit = abbrev
 
-    if found_bambara is None:
+    if found_bambara is None or found_unit is None:
         raise ValueError(f"No unit found in phrase: {phrase}")
 
     if value_phrase is None:
@@ -346,7 +347,7 @@ def denormalize_measurements_in_text(text: str) -> str:
                 value = int(value)
             return f"{value} m²"
         except (ValueError, KeyError):
-            return match.group(0)
+            return cast(str, match.group(0))
 
     result = re.sub(metre_kare_pattern, replace_metre_kare, result, flags=re.IGNORECASE)
 
@@ -356,7 +357,7 @@ def denormalize_measurements_in_text(text: str) -> str:
 
         pattern = rf"{re.escape(bambara_unit)}\s+(\S+(?:\s+(?:ni\s+)?\S+)*?)(?=\s|$|[.,!?])"
 
-        def make_replacer(unit_abbrev):
+        def make_replacer(unit_abbrev: str) -> Callable[[re.Match], str]:
             def replace_unit(match: re.Match) -> str:
                 try:
                     value_phrase = match.group(1).strip()
@@ -366,7 +367,7 @@ def denormalize_measurements_in_text(text: str) -> str:
                         value = int(value)
                     return f"{value} {unit_abbrev}"
                 except (ValueError, KeyError):
-                    return match.group(0)
+                    return cast(str, match.group(0))
 
             return replace_unit
 

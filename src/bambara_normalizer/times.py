@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from datetime import time, timedelta
+from typing import cast
 
 from .numbers import bambara_to_number, number_to_bambara
 from .spans import TIME, NumericSpan, find_spans, substitute
@@ -456,7 +457,7 @@ def denormalize_times_in_text(text: str) -> str:
 
             return f"{hour:02d}:{minute:02d}"
         except (ValueError, KeyError):
-            return match.group(0)
+            return cast(str, match.group(0))
 
     text = re.sub(nege_pattern, replace_clock, text, flags=re.IGNORECASE)
 
@@ -480,9 +481,9 @@ def denormalize_times_in_text(text: str) -> str:
 
             if result_parts:
                 return "".join(result_parts)
-            return match.group(0)
+            return cast(str, match.group(0))
         except (ValueError, KeyError):
-            return match.group(0)
+            return cast(str, match.group(0))
 
     if LERE.lower() in text.lower() or MINITI.lower() in text.lower():
         text = re.sub(duration_pattern, replace_duration, text, flags=re.IGNORECASE)

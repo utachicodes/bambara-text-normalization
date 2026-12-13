@@ -46,6 +46,7 @@ except ImportError:
     sys.exit(1)
 
 from . import __version__
+from .config import EvaluationResult
 from .evaluation import BambaraEvaluator
 from .normalizer import BambaraNormalizer, create_normalizer
 
@@ -183,7 +184,7 @@ def process_file(
     )
 
 
-def _metrics_table(result, title: str) -> Table:
+def _metrics_table(result: EvaluationResult, title: str) -> Table:
     """Word- and character-level metrics for one evaluation result."""
     table = Table(title=title, title_justify="left", header_style="bold", box=None, padding=(0, 2))
     table.add_column("Metric", style="cyan", no_wrap=True)
@@ -212,7 +213,7 @@ def _metrics_table(result, title: str) -> Table:
     return table
 
 
-def _detailed_table(individual) -> Table:
+def _detailed_table(individual: list[EvaluationResult]) -> Table:
     """Per-utterance WER/CER."""
     table = Table(title="Per-utterance", title_justify="left", header_style="bold")
     table.add_column("#", justify="right", style="dim")
