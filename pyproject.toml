@@ -70,10 +70,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/MALIBA-AI/bambara-normalizer"
-Documentation = "https://github.com/MALIBA-AI/bambara-normalizer"
-Repository = "https://github.com/MALIBA-AI/bambara-normalizer"
-Issues = "https://github.com/MALIBA-AI/bambara-normalizer/issues"
+Homepage = "https://github.com/MALIBA-AI/bambara-text-normalization"
+Documentation = "https://github.com/MALIBA-AI/bambara-text-normalization"
+Repository = "https://github.com/MALIBA-AI/bambara-text-normalization"
+Issues = "https://github.com/MALIBA-AI/bambara-text-normalization/issues"
 
 [project.scripts]
 bambara-normalize = "bambara_normalizer.cli:main"
