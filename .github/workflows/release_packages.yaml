@@ -17,7 +17,13 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          pip install -r dev-requirements.txt
+          pip install -e .
           pip install build twine wheel
+
+      - name: Test before publish
+        run: |
+          pytest tests/ -v --tb=short
 
       - name: Build package
         run: python -m build
