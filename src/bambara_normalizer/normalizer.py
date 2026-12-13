@@ -18,7 +18,7 @@ import re
 import unicodedata
 from typing import Any
 
-from .config import BambaraNormalizerConfig
+from .config import BambaraNormalizerConfig, ConfigFactory
 from .numeric import normalize_numeric_expressions
 
 
@@ -627,7 +627,7 @@ def create_normalizer(
         >>> normalizer("bɛ a fɔ")
         "b'a fɔ"
     """
-    presets = {
+    presets: dict[str, ConfigFactory] = {
         "standard": BambaraNormalizerConfig,
         "wer": BambaraNormalizerConfig.for_wer_evaluation,
         "cer": BambaraNormalizerConfig.for_cer_evaluation,

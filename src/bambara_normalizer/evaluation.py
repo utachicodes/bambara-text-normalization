@@ -18,7 +18,7 @@ import unicodedata
 import jiwer
 from jiwer import transforms as tr
 
-from .config import BambaraNormalizerConfig, EvaluationResult
+from .config import BambaraNormalizerConfig, ConfigFactory, EvaluationResult
 from .normalizer import BambaraNormalizer
 
 
@@ -55,7 +55,7 @@ def create_bambara_transform(
         if config:
             normalizer = BambaraNormalizer(config)
         else:
-            presets = {
+            presets: dict[str, ConfigFactory] = {
                 "wer": BambaraNormalizerConfig.for_wer_evaluation,
                 "cer": BambaraNormalizerConfig.for_cer_evaluation,
                 "standard": BambaraNormalizerConfig,
@@ -100,7 +100,7 @@ def create_bambara_char_transform(
         if config:
             normalizer = BambaraNormalizer(config)
         else:
-            presets = {
+            presets: dict[str, ConfigFactory] = {
                 "wer": BambaraNormalizerConfig.for_wer_evaluation,
                 "cer": BambaraNormalizerConfig.for_cer_evaluation,
                 "standard": BambaraNormalizerConfig,
@@ -533,7 +533,7 @@ class BambaraEvaluator:
         if config:
             self.normalizer = BambaraNormalizer(config)
         else:
-            presets = {
+            presets: dict[str, ConfigFactory] = {
                 "wer": BambaraNormalizerConfig.for_wer_evaluation,
                 "cer": BambaraNormalizerConfig.for_cer_evaluation,
                 "standard": BambaraNormalizerConfig,

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from typing import Callable
 
 
 class ContractionMode(Enum):
@@ -172,6 +173,11 @@ class BambaraNormalizerConfig:
             strip_repetitions=False,
             normalize_compounds=False,
         )
+
+
+# Preset factories build a config bare (e.g. ``minimal`` or the class itself)
+# or with a contraction mode (e.g. ``for_wer_evaluation(mode=...)``).
+ConfigFactory = Callable[..., BambaraNormalizerConfig]
 
 
 @dataclass
