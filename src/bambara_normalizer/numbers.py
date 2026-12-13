@@ -121,7 +121,7 @@ MULTIPLIER_VALUES = {
     "keme": 100,
     "waa": 1000,
     "wa": 1000,
-    'baa': 1000,
+    "baa": 1000,
     "milyɔn": 1_000_000,
     "milyon": 1_000_000,
     "miliyɔn": 1_000_000,
@@ -137,6 +137,7 @@ NUMBER_TOKENS = (
 
 
 PERCENT_WORD = "kɛmɛsarada"
+
 
 def number_to_bambara(n: int | float | str) -> str:
     """
@@ -288,8 +289,6 @@ def _digits_to_bambara(digits: str) -> str:
     return " ".join(UNITS[int(d)] for d in digits)
 
 
-
-
 def bambara_to_number(phrase: str) -> int | float:
     """
     Convert Bambara number words to a number.
@@ -410,8 +409,6 @@ def _parse_decimal_digits(phrase: str) -> str:
                 digits.append(str(UNIT_VALUES[token]))
 
     return "".join(digits) if digits else "0"
-
-
 
 
 def _replace_number(match: re.Match) -> str | None:

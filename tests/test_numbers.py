@@ -239,6 +239,8 @@ class TestPercent:
 
     def test_in_sentence(self):
         assert normalize_numbers_in_text("A ye 50 % sɔrɔ") == "A ye bi duuru kɛmɛsarada sɔrɔ"
+
+
 class TestOrdinalNumbers:
     @pytest.mark.parametrize(
         "text, expected",
