@@ -30,7 +30,7 @@ from __future__ import annotations
 import sys
 from enum import Enum
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import Any, List, Optional, cast
 
 try:
     import typer
@@ -410,7 +410,8 @@ def _build_command() -> Any:
     command = typer.main.get_command(app)
     for param in command.params:
         if getattr(param, "envvar", None) is None:
-            param.show_envvar = False
+            # click's Parameter typing omits show_envvar; Typer params carry it at runtime.
+            cast(Any, param).show_envvar = False
     return command
 
 
