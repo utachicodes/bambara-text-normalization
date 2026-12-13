@@ -159,7 +159,7 @@ def normalize_text(
 
 def process_file(
     input_path: Path,
-    output_path: Optional[Path],
+    output_path: Path | None,
     normalizer: BambaraNormalizer,
 ) -> None:
     """Normalize a file line by line, to `output_path` or stdout."""
@@ -281,7 +281,9 @@ def run_evaluation(
 
 @app.command(epilog=HELP_EPILOG)
 def normalize(
-    text: Optional[List[str]] = typer.Argument(
+    # Optional[...] must stay on Typer params: Typer resolves annotations via
+    # get_type_hints() at runtime, and `X | None` fails on Python 3.8/3.9.
+    text: Optional[List[str]] = typer.Argument(  # noqa: UP045
         None,
         metavar="[TEXT]...",
         help="Text to normalize, or REF and HYP files with --evaluate. Reads stdin if omitted.",
@@ -293,7 +295,8 @@ def normalize(
     preset: Preset = typer.Option(
         Preset.STANDARD, "--preset", "-p", help="Normalization preset.", show_choices=True
     ),
-    input_file: Optional[Path] = typer.Option(
+    # Optional[...] must stay on Typer params: see `text` above (py38/py39).
+    input_file: Optional[Path] = typer.Option(  # noqa: UP045
         None,
         "--input",
         "-f",
@@ -301,7 +304,8 @@ def normalize(
         help="Input file to normalize, one utterance per line.",
         show_default=False,
     ),
-    output: Optional[Path] = typer.Option(
+    # Optional[...] must stay on Typer params: see `text` above (py38/py39).
+    output: Optional[Path] = typer.Option(  # noqa: UP045
         None, "--output", "-o", help="Write results here instead of stdout.", show_default=False
     ),
     evaluate: bool = typer.Option(
@@ -410,7 +414,7 @@ def _build_command() -> Any:
     return command
 
 
-def main(args: Optional[List[str]] = None) -> int:
+def main(args: List[str] | None = None) -> int:
     """Entry point for the `bambara-normalize` console script."""
     try:
         _build_command().main(args=args, prog_name="bambara-normalize")

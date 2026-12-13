@@ -112,7 +112,7 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
 ignore = ["E501"]
 
 [tool.ruff.per-file-ignores]
-"src/bambara_normalizer/cli.py" = ["B008", "UP006", "UP007"] # this might not work on python 3.10 
+"src/bambara_normalizer/cli.py" = ["B008", "UP006", "UP007"] # Typer resolves annotations at runtime (get_type_hints); PEP 585/604 spellings fail on Python 3.8/3.9
 
 [tool.coverage.run]
 source = ["src/bambara_normalizer"]
