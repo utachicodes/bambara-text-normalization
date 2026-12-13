@@ -105,6 +105,12 @@ warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
 
+# pydantic (pulled in by typer) uses >=3.10 syntax that the 3.8 target
+# cannot parse; don't follow imports into it.
+[[tool.mypy.overrides]]
+module = ["pydantic", "pydantic.*"]
+follow_imports = "skip"
+
 [tool.ruff]
 line-length = 100
 target-version = "py38"
