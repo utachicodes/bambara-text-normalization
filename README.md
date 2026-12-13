@@ -902,7 +902,7 @@ other commands; `--plain` forces plain text on a terminal too.
 
 # default mode is expand
 bambara-normalize "B'a fɔ́"
-# Output: bɛ a fɔ
+# Output: bɛ a fɔ́
 
 # Contract mode
 bambara-normalize --mode contract "bɛ a fɔ"
