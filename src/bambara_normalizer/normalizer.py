@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from typing import Any
 
 from .config import BambaraNormalizerConfig
 from .numeric import normalize_numeric_expressions
@@ -608,7 +609,7 @@ class BambaraNormalizer:
 
 
 def create_normalizer(
-    preset: str = "standard", mode: str = "expand", **kwargs
+    preset: str = "standard", mode: str = "expand", **kwargs: Any
 ) -> BambaraNormalizer:
     """
     Factory function to create a normalizer with preset configuration.

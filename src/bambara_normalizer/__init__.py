@@ -16,6 +16,8 @@ __author__ = "sudoping01"
 __license__ = "MIT"
 
 
+from typing import Any
+
 from .arithmetic import (
     OPERATOR_ALIASES,
     arithmetic_to_bambara,
@@ -238,7 +240,7 @@ __all__ = [
 ]
 
 
-def normalize(text: str, preset: str = "standard", **kwargs) -> str:
+def normalize(text: str, preset: str = "standard", **kwargs: Any) -> str:
     """Convenience function for quick normalization.
 
     Args:

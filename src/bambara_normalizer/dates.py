@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
+from typing import cast
 
 from .arithmetic import YEAR_RANGE
 from .currency import CURRENCY_TO_BAMBARA
@@ -491,7 +492,7 @@ def denormalize_dates_in_text(text: str) -> str:
 
             return f"{day:02d}-{month:02d}-{year}"
         except (ValueError, KeyError):
-            return match.group(0)
+            return cast(str, match.group(0))
 
     return re.sub(pattern, replace_bambara_date, text, flags=re.IGNORECASE)
 
