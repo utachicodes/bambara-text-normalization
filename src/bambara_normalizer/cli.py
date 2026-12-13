@@ -40,8 +40,7 @@ try:
     from rich.text import Text
 except ImportError:
     print(
-        "CLI dependencies not installed. Run:\n"
-        "    pip install 'bambara-text-normalizer[cli]'",
+        "CLI dependencies not installed. Run:\n" "    pip install 'bambara-text-normalizer[cli]'",
         file=sys.stderr,
     )
     sys.exit(1)
