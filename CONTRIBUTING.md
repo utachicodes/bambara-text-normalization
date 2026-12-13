@@ -31,7 +31,7 @@ To contribute, you'll need:
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/sudoping01/bambara-text-normalization.git
+   git clone https://github.com/MALIBA-AI/bambara-text-normalization.git
    cd bambara-text-normalization
    ```
 
@@ -70,7 +70,7 @@ To contribute, you'll need:
 ### Reporting Bugs
 
 Found a bug? Help us fix it!
-- Check the [issue tracker](https://github.com/sudoping01/bambara-text-normalization/issues) to ensure the bug hasn't been reported.
+- Check the [issue tracker](https://github.com/MALIBA-AI/bambara-text-normalization/issues) to ensure the bug hasn't been reported.
 - Submit a new issue with:
   - A clear description of the bug.
   - Steps to reproduce it.

@@ -16,7 +16,7 @@
 
 <!-- prettier-ignore -->
 <p align="center">
-    <a href="https://pypi.org/project/djelia/"><img src="https://img.shields.io/pypi/v/bambara-text-normalizer.svg?label=pypi%20(stable)" alt="PyPI version"></a>
+    <a href="https://pypi.org/project/bambara-text-normalizer/"><img src="https://img.shields.io/pypi/v/bambara-text-normalizer.svg?label=pypi%20(stable)" alt="PyPI version"></a>
 </p>
 
 ---
@@ -47,7 +47,7 @@ pip install "bambara-text-normalizer[cli]"
 pip install "bambara-text-normalizer[all]"
 ```
 ```bash
-pip install git+https://github.com/sudoping01/bambara-text-normalization.git
+pip install git+https://github.com/MALIBA-AI/bambara-text-normalization.git
 ```
 ---
 
