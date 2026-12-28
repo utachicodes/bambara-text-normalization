@@ -540,7 +540,24 @@ class BambaraNormalizer:
         return unicodedata.normalize("NFC", "".join(result))
 
     def _remove_punctuation(self, text: str) -> str:
-        return self._punctuation_pattern.sub("", text)
+        def repl(match: re.Match[str]) -> str:
+            char = match.group(0)
+            if char in {".", ","}:
+                start, end = match.span()
+                if (
+                    start > 0
+                    and end < len(text)
+                    and text[start - 1].isdigit()
+                    and text[end].isdigit()
+                ):
+                    return char
+            # Keep hyphen-minus deletion to preserve existing compound behavior
+            # (e.g. kɔnɔ-ɲɛ -> kɔnɔɲɛ). Other punctuation separates words.
+            if char == "-":
+                return ""
+            return " "
+
+        return self._punctuation_pattern.sub(repl, text)
 
     def _strip_repetitions(self, text: str) -> str:
         return self._repetition_pattern.sub(r"\1\1", text)
