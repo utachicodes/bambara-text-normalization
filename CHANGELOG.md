@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `remove_punctuation` now replaces separator punctuation with a space instead
+  of deleting it, preventing word gluing (e.g. `ne ye,i ye` no longer becomes
+  `ne yei ye`). Digit-internal decimal separators (`.` and `,` between digits)
+  are preserved, and hyphen-minus deletion is kept for existing compound
+  behavior.
 - Corrected inconsistent project URLs across `pyproject.toml`, `README.md`, and
   `CONTRIBUTING.md`: GitHub URLs now point to
   `MALIBA-AI/bambara-text-normalization` (previously a shortened repo name in

@@ -72,6 +72,21 @@ class TestBambaraNormalizer:
         assert "!" not in result
         assert "?" not in result
 
+    def test_punctuation_removal_preserves_word_boundaries(self):
+        normalizer = BambaraNormalizer()
+        assert normalizer("ne ye,i ye") == "ne ye i ye"
+        assert normalizer("a ye—ni ne") == "a ye ni ne"
+        assert normalizer("wa/ni") == "wa ni"
+        assert normalizer("mɔgɔ;kelen") == "mɔgɔ kelen"
+        assert normalizer("kɔrɔ.Nin") == "kɔrɔ nin"
+        assert normalizer("wa, ni") == "wa ni"
+
+    def test_punctuation_removal_keeps_decimal_separators(self):
+        normalizer = BambaraNormalizer()
+        assert normalizer("3.14") == "3.14"
+        assert normalizer("1,5 kilo") == "1,5 kilo"
+        assert normalizer("12/05/2024") == "12 05 2024"
+
     def test_whitespace_normalization(self):
         normalizer = BambaraNormalizer()
         assert normalizer("a   b\t\nc") == "a b c"
