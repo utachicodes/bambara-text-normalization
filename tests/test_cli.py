@@ -100,11 +100,11 @@ class TestFileProcessing:
 
 
 class TestEvaluate:
-    def _pair(self, tmp_path):
+    def _pair(self, tmp_path, ref="B'a fɔ́\nk'a ta\n", hyp="bɛ a fɔ\nka a ta\n"):
         reference = tmp_path / "ref.txt"
         hypothesis = tmp_path / "hyp.txt"
-        reference.write_text("B'a fɔ́\nk'a ta\n", encoding="utf-8")
-        hypothesis.write_text("bɛ a fɔ\nka a ta\n", encoding="utf-8")
+        reference.write_text(ref, encoding="utf-8")
+        hypothesis.write_text(hyp, encoding="utf-8")
         return reference, hypothesis
 
     def test_reports_wer_and_cer(self, tmp_path):
@@ -138,6 +138,32 @@ class TestEvaluate:
         result = invoke("--evaluate", str(reference), str(hypothesis))
 
         assert result.exit_code == 1
+
+    def test_empty_hypothesis_counts_as_deletions(self, tmp_path):
+        reference, hypothesis = self._pair(tmp_path, "a b\nc d\ne f\n", "a b\n\ne f\n")
+
+        result = invoke("--evaluate", str(reference), str(hypothesis))
+
+        assert result.exit_code == 0
+        assert re.search(r"WER\s+33\.33%\s+0\s+2\s+0\s+6\b", plain(result.stdout))
+        assert re.search(r"CER\s+33\.33%\s+0\s+3\s+0\s+9\b", plain(result.stdout))
+
+    def test_blank_reference_skips_the_matching_hypothesis(self, tmp_path):
+        reference, hypothesis = self._pair(tmp_path, "a b\n  \ne f\n", "a b\ne f\n\n")
+
+        result = invoke("--evaluate", str(reference), str(hypothesis))
+
+        assert result.exit_code == 0
+        assert "Skipped pairs with blank references: 1" in plain(result.stderr)
+        assert re.search(r"WER\s+50\.00%\s+0\s+2\s+0\s+4\b", plain(result.stdout))
+
+    def test_rejects_all_blank_references(self, tmp_path):
+        reference, hypothesis = self._pair(tmp_path, "\n\n", "\n\n")
+
+        result = invoke("--evaluate", str(reference), str(hypothesis))
+
+        assert result.exit_code == 1
+        assert "No non-empty reference lines" in plain(result.stderr)
 
 
 class TestMainEntryPoint:

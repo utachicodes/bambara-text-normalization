@@ -243,16 +243,25 @@ def run_evaluation(
 ) -> None:
     """Compare a hypothesis file against a reference file, line by line."""
     with open(ref_path, encoding="utf-8") as f:
-        references = [line.strip() for line in f if line.strip()]
+        references = [line.strip() for line in f]
 
     with open(hyp_path, encoding="utf-8") as f:
-        hypotheses = [line.strip() for line in f if line.strip()]
+        hypotheses = [line.strip() for line in f]
 
     if len(references) != len(hypotheses):
         raise _fail(
             f"Reference ({len(references)} lines) and hypothesis "
             f"({len(hypotheses)} lines) have different lengths"
         )
+
+    skipped = references.count("")
+    if skipped:
+        hypotheses = [hyp for ref, hyp in zip(references, hypotheses) if ref]
+        references = [ref for ref in references if ref]
+        err_console.print(f"Skipped pairs with blank references: {skipped}")
+
+    if not references:
+        raise _fail("No non-empty reference lines to evaluate")
 
     normalizer = create_normalizer(preset, mode=mode)
     evaluator = BambaraEvaluator(config=normalizer.config)

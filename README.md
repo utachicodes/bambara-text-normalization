@@ -930,6 +930,10 @@ bambara-normalize --preset cer "B'a fɔ"
 
 ### File Evaluation
 
+Use one line per utterance in both files, with the same number of lines.
+A blank hypothesis counts as deletions. A blank reference skips the whole
+pair, and the command reports how many pairs it skipped on stderr.
+
 ```bash
 # Evaluate reference vs hypothesis files
 bambara-normalize --evaluate reference.txt hypothesis.txt
